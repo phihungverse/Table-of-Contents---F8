@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Mục lục khóa học</title>
+      <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+      <main class="app">
+            <section class="header">
+                  <h1>Mục lục khóa học</h1>
+                  <p>Toàn bộ chương và bài học được tạo từ file JSON.</p>
+            </section>
+
+            <section class="toolbar">
+                  <input id="searchInput" type="text" placeholder="Tìm chương hoặc bài học..." />
+                  <button onclick="openAll()">Mở tất cả</button>
+                  <button onclick="closeAll()">Đóng tất cả</button>
+            </section>
+
+            <div class="stats" id="stats"></div>
+            <section id="courseList"></section>
+            <div class="empty" id="empty">Không tìm thấy nội dung phù hợp.</div>
+      </main>
+
+      <script>
+            const courseData = [{
+                        "title": "1. Bắt đầu",
+                        "items": [
+                              "1.1 Chào mừng bạn!",
+                              "1.2 Nội dung khóa học",
+                              "1.3 Kinh nghiệm học hiệu quả"
+                        ]
+                  },
+                  {
+                        "title": "2. Làm quen với HTML",
+                        "items": [
+                              "2.1 Vai trò của HTML, CSS, Javascript",
+                              "2.2 Ngôn ngữ trình duyệt có thể hiểu?",
+                              "2.3 Chi tiết về ngôn ngữ HTML",
+                              "2.4 HTML có ý nghĩa là gì?",
+                              "2.5 Siêu văn bản là gì?",
+                              "2.6 Hoàn thiện phần thẻ mở",
+                              "2.7 Giới thiệu bài thử thách",
+                              "2.8 Sử dụng thẻ i đánh dấu đoạn văn",
+                              "2.9 Sử dụng thẻ h1 đánh dấu đoạn văn",
+                              "2.10 Cấu trúc tiêu chuẩn của file HTML",
+                              "2.11 Thành phần đầu tiên trong file HTML?",
+                              "2.12 Hoàn thiện khai báo DOCTYPE #1",
+                              "2.13 Hoàn thiện khai báo DOCTYPE #2",
+                              "2.14 Khai báo đầy đủ phần DOCTYPE",
+                              "2.15 Hoàn thành cấu trúc một file HTML",
+                              "2.16 Cách khai báo ngôn ngữ của trang web?",
+                              "2.17 Khai báo trang web sử dụng tiếng Việt",
+                              "2.18 Khai báo trang web sử dụng tiếng Anh",
+                              "2.19 Cách sử dụng Flashcards",
+                              "2.20 Tìm hiểu về các thẻ meta",
+                              "2.21 Thẻ nào chỉ định bảng mã ký tự?",
+                              "2.22 Sử dụng bảng mã UTF-8 #1",
+                              "2.23 Sử dụng bảng mã UTF-8 #2",
+                              "2.24 Thẻ khai báo tiêu đề trang web?",
+                              "2.25 Chỉ định bảng mã và thêm tiêu đề",
+                              "2.26 Tối ưu hiển thị trang web trên nhiều thiết bị?",
+                              "2.27 Hoàn thành thẻ meta để tối ưu hiển thị",
+                              "2.28 Sử dụng đồng thời các thẻ meta",
+                              "2.29 Boilerplate là gì và cách sử dụng",
+                              "2.30 Cách tạo nhanh cấu trúc file HTML",
+                              "2.31 Tạo cấu trúc file HTML với Emmet",
+                              "2.32 Tạo nhanh cấu trúc HTML và thêm thẻ meta",
+                              "2.33 Các thẻ HTML thông dụng #1",
+                              "2.34 Các thẻ HTML thông dụng #2",
+                              "2.35 Hoàn thiện để sử dụng thẻ a",
+                              "2.36 Thêm liên kết cho đoạn văn có sẵn",
+                              "2.37 Thêm liên kết cho hình ảnh có sẵn",
+                              "2.38 Hoàn thiện để sử dụng thẻ img",
+                              "2.39 Hiển thị ảnh từ link ảnh cho trước",
+                              "2.40 Thực hành đặt hình ảnh vào thẻ a",
+                              "2.41 Tìm hiểu về thuộc tính trong HTML",
+                              "2.42 Thuật ngữ của thuộc tính HTML là gì?",
+                              "2.43 Nhận biết phần \"khóa\" trong thuộc tính?",
+                              "2.44 Thêm thuộc tính title cho thẻ a",
+                              "2.45 Thêm thuộc tính cho các thẻ meta",
+                              "2.46 Thêm thuộc tính title cho thẻ img",
+                              "2.47 Bổ sung các thuộc tính và giá trị bị thiếu",
+                              "2.48 Chia sẻ các mẹo để viết HTML tốt hơn",
+                              "2.49 Tóm tắt chương làm quen với HTML"
+                        ]
+                  },
+                  {
+                        "title": "3. Các thẻ tiêu đề",
+                        "items": [
+                              "3.1 Thẻ tiêu đề h1",
+                              "3.2 Thẻ tiêu đề h1 #1",
+                              "3.3 Thẻ tiêu đề h1 #2",
+                              "3.4 Thẻ tiêu đề h1 #3",
+                              "3.5 Thẻ tiêu đề h2",
+                              "3.6 Thẻ tiêu đề h2 #1",
+                              "3.7 Thẻ tiêu đề h2 #2",
+                              "3.8 Thẻ tiêu đề h2 #3",
+                              "3.9 Thẻ tiêu đề h2 #4",
+                              "3.10 Thẻ tiêu đề h2 #5",
+                              "3.11 Thẻ tiêu đề h3, h4, h5, h6",
+                              "3.12 Các thẻ tiêu đề #1",
+                              "3.13 Các thẻ tiêu đề #2",
+                              "3.14 Các thẻ tiêu đề #3",
+                              "3.15 Những sai lầm thường gặp",
+                              "3.16 Tóm tắt chương"
+                        ]
+                  },
+                  {
+                        "title": "4. Thẻ đoạn văn",
+                        "items": [
+                              "4.1 Tìm hiểu về thẻ p",
+                              "4.2 Thẻ nào thể hiện một đoạn văn?",
+                              "4.3 Điền cú pháp thể hiện đoạn văn",
+                              "4.4 Sử dụng thẻ đoạn văn",
+                              "4.5 Sử dụng thẻ p đúng cách",
+                              "4.6 Thực hành tự tạo các đoạn văn",
+                              "4.7 Thực hành tạo một trang news",
+                              "4.8 Tìm hiểu về thẻ br",
+                              "4.9 Khi nào sử dụng thẻ br?",
+                              "4.10 Thêm phần còn thiếu để ngắt dòng",
+                              "4.11 Thực hành dùng thẻ ngắt dòng",
+                              "4.12 Ngắt dòng thông tin liên hệ",
+                              "4.13 Sử dụng thẻ br đúng cách",
+                              "4.14 Dùng p thay vì br cho các đoạn văn",
+                              "4.15 Những sai lầm thường gặp",
+                              "4.16 Tóm tắt chương"
+                        ]
+                  },
+                  {
+                        "title": "5. Chữ đậm, chữ nghiêng",
+                        "items": [
+                              "5.1 Thẻ strong và thẻ b",
+                              "5.2 Thẻ strong và thẻ b #1",
+                              "5.3 Thẻ strong và thẻ b #2",
+                              "5.4 Thẻ strong và thẻ b #3",
+                              "5.5 Thẻ strong và thẻ b #4",
+                              "5.6 Thẻ strong với headings",
+                              "5.7 Thẻ strong với headings #1",
+                              "5.8 Thẻ strong với headings #2",
+                              "5.9 Styles &amp; Semantics",
+                              "5.10 Thẻ em và thẻ i",
+                              "5.11 Thẻ em và thẻ i #1",
+                              "5.12 Thẻ em và thẻ i #2",
+                              "5.13 Thẻ em và thẻ i #3",
+                              "5.14 Thẻ em và thẻ i #4",
+                              "5.15 Thẻ em và thẻ i #5",
+                              "5.16 Thẻ em và thẻ i #6",
+                              "5.17 Giải đáp thắc mắc",
+                              "5.18 Tóm tắt chương"
+                        ]
+                  },
+                  {
+                        "title": "6. HTML semantic",
+                        "items": [
+                              "6.1 Semantics là gì?",
+                              "6.2 Semantic #1",
+                              "6.3 Semantic #2",
+                              "6.4 Semantic #3"
+                        ]
+                  },
+                  {
+                        "title": "7. Thẻ danh sách",
+                        "items": [
+                              "7.1 Thẻ ul và ol",
+                              "7.2 Thẻ ul và ol #1",
+                              "7.3 Thẻ ul và ol #2",
+                              "7.4 Thẻ ul và ol #3",
+                              "7.5 Sử dụng Emmet",
+                              "7.6 Tạo nhanh thẻ cha - con",
+                              "7.7 Tạo nhiều thẻ con trong 1 thẻ cha",
+                              "7.8 Thêm nội dung cho các thẻ con",
+                              "7.9 Thêm số thứ tự trong nội dung",
+                              "7.10 Thẻ danh sách lồng nhau",
+                              "7.11 Danh sách lồng nhau #1",
+                              "7.12 Danh sách lồng nhau #2",
+                              "7.13 Danh sách lồng nhau #3",
+                              "7.14 Tính chất của ul, ol",
+                              "7.15 Tính chất của ul, ol #1",
+                              "7.16 Tính chất của ul, ol #2",
+                              "7.17 Tính chất của ul, ol #3",
+                              "7.18 Tính chất của ul, ol #4",
+                              "7.19 Những sai lầm thường gặp",
+                              "7.20 Tóm tắt chương"
+                        ]
+                  },
+                  {
+                        "title": "8. Sử dụng liên kết",
+                        "items": [
+                              "8.1 Thẻ a",
+                              "8.2 Thẻ a #1",
+                              "8.3 Thẻ a #2",
+                              "8.4 Thuộc tính target",
+                              "8.5 Thuộc tính target #1",
+                              "8.6 Thuộc tính target #2",
+                              "8.7 Thuộc tính target #3",
+                              "8.8 Thuộc tính target #4",
+                              "8.9 Thuộc tính target #5",
+                              "8.10 Phương thức tel, mailto",
+                              "8.11 Phương thức tel, mailto #1",
+                              "8.12 Phương thức tel, mailto #2",
+                              "8.13 Phương thức tel, mailto #3",
+                              "8.14 Phương thức tel, mailto #4",
+                              "8.15 Phương thức tel, mailto #5",
+                              "8.16 Kết hợp với menu, mục lục",
+                              "8.17 Kết hợp với menu, mục lục #1",
+                              "8.18 Kết hợp với menu, mục lục #2",
+                              "8.19 Thuộc tính href với hash và id",
+                              "8.20 Thuộc tính href với hash và id #1",
+                              "8.21 Thuộc tính href với hash và id #2",
+                              "8.22 Thuộc tính href với hash và id #3",
+                              "8.23 Cách sử dụng thẻ h với danh sách",
+                              "8.24 Mẹo sử dụng thẻ a tốt hơn",
+                              "8.25 Tạo liên kết tải xuống #1",
+                              "8.26 Tạo liên kết tải xuống #2",
+                              "8.27 Tóm tắt chương"
+                        ]
+                  },
+                  {
+                        "title": "9. Sử dụng hình ảnh",
+                        "items": [
+                              "9.1 Thẻ img",
+                              "9.2 Thẻ img #1",
+                              "9.3 Thẻ img #2",
+                              "9.4 Thẻ img #3",
+                              "9.5 Thuộc tính alt",
+                              "9.6 Thuộc tính alt #1",
+                              "9.7 Thuộc tính alt #2",
+                              "9.8 Thuộc tính alt #3",
+                              "9.9 Ảnh JPEG, PNG và SVG",
+                              "9.10 Ảnh GIF, WebP và Base64",
+                              "9.11 Ảnh nào phóng lớn không bị vỡ?",
+                              "9.12 Khác biệt giữa PNG và JPEG?",
+                              "9.13 Ảnh nào khác biệt với số còn lại?",
+                              "9.14 Hãy tìm ra đâu là ảnh PNG?",
+                              "9.15 Sử dụng hình ảnh tối ưu",
+                              "9.16 Liên kết và hình ảnh",
+                              "9.17 Liên kết và hình ảnh #1",
+                              "9.18 Hình ảnh trong HTML5",
+                              "9.19 Hình ảnh trong HTML5 #1",
+                              "9.20 Hình ảnh trong HTML5 #2",
+                              "9.21 Hình ảnh trong HTML5 #3",
+                              "9.22 Hình ảnh trong HTML5 #4",
+                              "9.23 Tóm tắt chương"
+                        ]
+                  },
+                  {
+                        "title": "10. Tra cứu thẻ HTML",
+                        "items": [
+                              "10.1 Tìm hiểu trang htmlreference.io",
+                              "10.2 Thẻ figure thuộc loại nào?",
+                              "10.3 Thuộc tính nào của thẻ a là bắt buộc?",
+                              "10.4 Thẻ video có thuộc tính gì nhận URL?",
+                              "10.5 Sửa lại code để trở nên hợp lệ",
+                              "10.6 Sửa để dùng đúng thẻ và hợp lệ",
+                              "10.7 Tìm hiểu trang w3schools.com",
+                              "10.8 Thẻ font còn được hỗ trợ không?",
+                              "10.9 Thuộc tính nào là Global attributes?",
+                              "10.10 Những thẻ nào có autoplay?",
+                              "10.11 Thuộc tính nào không còn được hỗ trợ?",
+                              "10.12 Các cách dịch tiếng Anh sang tiếng Việt",
+                              "10.13 Tóm tắt chương"
+                        ]
+                  },
+                  {
+                        "title": "11. Comments và blank space",
+                        "items": [
+                              "11.1 Comments trong HTML",
+                              "11.2 Cú pháp bắt đầu phần comment?",
+                              "11.3 Cú pháp kết thúc phần comment?",
+                              "11.4 Trình duyệt hiểu comment thế nào?",
+                              "11.5 Đoán kết quả của code có comment",
+                              "11.6 Thực hành sử dụng comment",
+                              "11.7 Cách trình duyệt hiển thị các khoảng trắng",
+                              "11.8 Khoảng trắng bị rút gọn trong HTML?",
+                              "11.9 Dấu xuống dòng trong HTML?",
+                              "11.10 Trình duyệt rút gọn khoảng trắng?",
+                              "11.11 Tìm hiểu thẻ pre",
+                              "11.12 Hiển thị khoảng trắng trong HTML?",
+                              "11.13 Xuống dòng trong thẻ pre?",
+                              "11.14 Tìm hiểu về HTML entities",
+                              "11.15 Phân biệt HTML entity hợp lệ?",
+                              "11.16 Hiển thị ký tự đặc biệt HTML",
+                              "11.17 Hiển thị ký tự đặc biệt trong HTML",
+                              "11.18 Non-breaking space Entity",
+                              "11.19 Cú pháp Non-breaking space?",
+                              "11.20 Sử dụng Non-breaking space",
+                              "11.21 Thẻ code và highlight code",
+                              "11.22 Tư duy tìm kiếm sử dụng thư viện",
+                              "11.23 Ôn luyện lại các thẻ và highlight code",
+                              "11.24 Sửa lỗi chưa sử dụng HTML Entity",
+                              "11.25 Sử dụng thẻ phù hợp cho code",
+                              "11.26 Thêm phần còn thiếu để highlight code",
+                              "11.27 Tóm tắt chương"
+                        ]
+                  },
+                  {
+                        "title": "12. Tính hợp lệ của HTML",
+                        "items": [
+                              "12.1 Tính hợp lệ của HTML #1",
+                              "12.2 Validate HTML #1",
+                              "12.3 Validate HTML #2",
+                              "12.4 Tính hợp lệ của HTML #2",
+                              "12.5 Validate HTML #3",
+                              "12.6 Validate HTML #4",
+                              "12.7 Thẻ tùy chỉnh",
+                              "12.8 Ví dụ thẻ tùy chỉnh",
+                              "12.9 Tóm tắt chương"
+                        ]
+                  },
+                  {
+                        "title": "13. Làm quen với CSS",
+                        "items": [
+                              "13.1 Lưu ý khi dùng Google Fonts",
+                              "13.2 Làm quen với CSS",
+                              "13.3 Code ví dụ số 1",
+                              "13.4 Code ví dụ số 2",
+                              "13.5 Chrome DevTools",
+                              "13.6 Chrome DevTools dành cho ai?",
+                              "13.7 Khi nào dùng Chrome DevTools?",
+                              "13.8 Cách sử dụng CSS #1",
+                              "13.9 Viết CSS ở bên ngoài gọi là gì?",
+                              "13.10 CSS vào thuộc tính style gọi là gì?",
+                              "13.11 Đâu là cách dùng Internal CSS?",
+                              "13.12 Lưu ý khi làm thử thách",
+                              "13.13 Liên kết file style.css vào HTML",
+                              "13.14 Sử dụng Internal CSS cho h1",
+                              "13.15 Sử dụng Inline CSS cho h1",
+                              "13.16 Thẻ link: Dùng CSS và thêm Favicon",
+                              "13.17 Sử dụng thẻ link với preconnect",
+                              "13.18 Tạo preconnect cho PrismJS",
+                              "13.19 Giới thiệu StackBlitz",
+                              "13.20 Cách sử dụng CSS #2",
+                              "13.21 Cách sử dụng CSS #3",
+                              "13.22 Thuộc tính CSS thông dụng #1",
+                              "13.23 Cú pháp CSS #1",
+                              "13.24 Cú pháp CSS #2",
+                              "13.25 Cú pháp CSS #3",
+                              "13.26 Cú pháp CSS #4",
+                              "13.27 Cú pháp CSS #5",
+                              "13.28 Thuộc tính CSS thông dụng #2",
+                              "13.29 Bài tập sử dụng CSS #1",
+                              "13.30 Giới thiệu thử thách CSS",
+                              "13.31 Bài tập sử dụng CSS #2",
+                              "13.32 Bài tập sử dụng CSS #3",
+                              "13.33 Bài tập sử dụng CSS #4",
+                              "13.34 Bài tập sử dụng CSS #5",
+                              "13.35 Bài tập sử dụng CSS #6",
+                              "13.36 CSS prefix là gì?",
+                              "13.37 Tra cứu thuộc tính CSS",
+                              "13.38 Trang web caniuse.com",
+                              "13.39 Tóm tắt chương"
+                        ]
+                  },
+                  {
+                        "title": "14. Tính thừa kế CSS",
+                        "items": [
+                              "14.1 CSS mặc định",
+                              "14.2 Ghi đè CSS mặc định của h1",
+                              "14.3 Ghi đè CSS mặc định của thẻ a",
+                              "14.4 Thừa kế trong CSS",
+                              "14.5 Xóa bỏ CSS không cần thiết",
+                              "14.6 Cách tra cứu tính kế thừa trong CSS?",
+                              "14.7 Reset CSS là gì?",
+                              "14.8 Lưu ý khi Reset CSS",
+                              "14.9 Tóm tắt chương"
+                        ]
+                  },
+                  {
+                        "title": "15. Thẻ inline và block",
+                        "items": [
+                              "15.1 Tìm hiểu thẻ inline và block",
+                              "15.2 Hạn chế của các thẻ inline",
+                              "15.3 Phân biệt các thẻ inline?",
+                              "15.4 Áp dụng inline-block làm Button",
+                              "15.5 Sửa cho min-width có thể hoạt động",
+                              "15.6 Sửa cho margin-top, min-width hoạt động",
+                              "15.7 Tìm hiểu thuộc tính display",
+                              "15.8 Thực hành ẩn thẻ khỏi giao diện",
+                              "15.9 Dùng CSS loại bỏ box-2",
+                              "15.10 Tìm hiểu thuộc tính opacity",
+                              "15.11 Thêm CSS để h2 mờ đi 50%",
+                              "15.12 Thêm CSS để ảnh mờ đi 50%",
+                              "15.13 Tìm hiểu thuộc tính visibility",
+                              "15.14 Thực hành ẩn h3 khởi giao diện",
+                              "15.15 Thực hành ẩn thẻ img khỏi giao diện",
+                              "15.16 So sánh display, opacity và visibility",
+                              "15.17 Thuộc tính nào loại bỏ phần tử?",
+                              "15.18 Phần tử bị ẩn nào vẫn tương tác được?",
+                              "15.19 Làm sao hiển thị phần tử con khi cha bị ẩn?",
+                              "15.20 Khi nào thì dùng cách ẩn phần tử nào?",
+                              "15.21 Tóm tắt chương"
+                        ]
+                  },
+                  {
+                        "title": "16. CSS selectors cơ bản",
+                        "items": [
+                              "16.1 CSS selectors là gì?",
+                              "16.2 Simple selectors #1 (name, id, class)",
+                              "16.3 Đâu là CSS Selector?",
+                              "16.4 Thêm Selector còn thiếu",
+                              "16.5 Chọn ra các thẻ p",
+                              "16.6 ID và Class là gì?",
+                              "16.7 Trùng ID có hợp lệ không?",
+                              "16.8 Hiểu ID và class trong HTML",
+                              "16.9 Chọn đoạn HTML hợp lệ",
+                              "16.10 Phát hiện và sửa lỗi HTML",
+                              "16.11 Simple selectors #2",
+                              "16.12 Tô đỏ toàn bộ chữ",
+                              "16.13 Tô màu theo loại tiêu đề",
+                              "16.14 Tô đỏ link, vàng đoạn",
+                              "16.15 Tô vàng 3 kiểu chọn lọc",
+                              "16.16 Simple selectors #3",
+                              "16.17 .class1.class2 selector",
+                              "16.18 Simple selectors #4",
+                              "16.19 Simple selectors #5",
+                              "16.20 Combinator selectors",
+                              "16.21 Tô đỏ và tăng cỡ chữ p",
+                              "16.22 Tô đỏ link danh sách 1",
+                              "16.23 Giãn nút cách đều 8px",
+                              "16.24 Pseudo-classes selectors #1",
+                              "16.25 Pseudo-classes selectors #2",
+                              "16.26 Đổi nền khi hover nút",
+                              "16.27 Đổi nền khi nhấn nút",
+                              "16.28 Tìm hiểu về child selectors",
+                              "16.29 Chọn thẻ a nằm trong li đầu tiên",
+                              "16.30 Chọn thẻ a nằm trong li cuối cùng",
+                              "16.31 Bỏ gạch chân và đổi màu vị trí lẻ",
+                              "16.32 Đổi màu thẻ a nằm trong li chẵn",
+                              "16.33 Đổi nền thẻ a theo vị trí",
+                              "16.34 Tìm hiểu về type selectors",
+                              "16.35 Tô nền vàng Text 1",
+                              "16.36 Làm xanh và nghiêng p cuối",
+                              "16.37 Tô vàng các đoạn lẻ",
+                              "16.38 Tìm hiểu về not selector",
+                              "16.39 Tô đỏ trừ đoạn đầu",
+                              "16.40 Tô xanh trừ đoạn 3",
+                              "16.41 Tô nền tím trừ 3n+2",
+                              "16.42 Tô đỏ nghiêng link lẻ",
+                              "16.43 Độ ưu tiên của CSS",
+                              "16.44 Ưu tiên ID hay class?",
+                              "16.45 Tô tím tiêu đề h1",
+                              "16.46 Nắm vững CSS selectors #1",
+                              "16.47 Nắm vững CSS selectors #2",
+                              "16.48 Chọn mục lẻ với nth-child",
+                              "16.49 Tô xám li 2, nghiêng p đầu",
+                              "16.50 Tóm tắt chương"
+                        ]
+                  },
+                  {
+                        "title": "17. Đệm, viền, khoảng lề",
+                        "items": [
+                              "17.1 Tìm hiểu về Box Model",
+                              "17.2 Cấu trúc Box Model?",
+                              "17.3 Tổng kích thước phần tử?",
+                              "17.4 Thuộc tính padding",
+                              "17.5 Thêm padding cho thẻ div",
+                              "17.6 Padding cho div với 2 giá trị",
+                              "17.7 Padding cho div với 3 giá trị",
+                              "17.8 Thuộc tính border #1",
+                              "17.9 Thuộc tính border #2",
+                              "17.10 Thuộc tính border #3",
+                              "17.11 Thuộc tính border #4",
+                              "17.12 Thuộc tính border #5",
+                              "17.13 Thuộc tính border #6",
+                              "17.14 Thuộc tính border #7",
+                              "17.15 Thuộc tính border #8",
+                              "17.16 Thuộc tính border #9",
+                              "17.17 Thuộc tính border #10",
+                              "17.18 Thuộc tính border #11",
+                              "17.19 Thuộc tính border-radius",
+                              "17.20 Thuộc tính nào để bo góc?",
+                              "17.21 Cách bo góc tạo hình tròn?",
+                              "17.22 Thực hành bo góc tạo hình tròn",
+                              "17.23 Sử dụng cú pháp bo góc shorthand",
+                              "17.24 Thuộc tính outline",
+                              "17.25 Phân biệt border và outline?",
+                              "17.26 Hiểu về thuộc tính outline?",
+                              "17.27 Thêm viền đỏ bằng outline",
+                              "17.28 Thuộc tính margin #1",
+                              "17.29 Thuộc tính margin #2",
+                              "17.30 Thuộc tính margin #3",
+                              "17.31 Thuộc tính margin #4",
+                              "17.32 Thuộc tính margin #5",
+                              "17.33 Cách căn chỉnh phần tử với margin",
+                              "17.34 Cách sử dụng giá trị âm với margin",
+                              "17.35 Margin Collapse là gì?",
+                              "17.36 Phân biệt margin và padding?",
+                              "17.37 Margin Collapse xảy ra khi nào?",
+                              "17.38 Thực hành loại bỏ Margin Collapse",
+                              "17.39 Thuộc tính box-sizing",
+                              "17.40 Áp dụng lợi ích của box-sizing",
+                              "17.41 Tóm tắt chương"
+                        ]
+                  },
+                  {
+                        "title": "18. Đơn vị trong CSS",
+                        "items": [
+                              "18.1 Các đơn vị trong CSS",
+                              "18.2 Đâu là đơn vị tuyệt đối?",
+                              "18.3 Đâu là đơn vị tương đối?",
+                              "18.4 Tìm hiểu đơn vị px",
+                              "18.5 Ý kiến nào đúng khi nói về px?",
+                              "18.6 Hoàn thành để box có chiều cao",
+                              "18.7 Thực hành dùng đơn vị tuyệt đối",
+                              "18.8 Tìm hiểu đơn vị %, vw, vh #1",
+                              "18.9 Tìm hiểu đơn vị %, vw, vh #2",
+                              "18.10 Hiểu về % khi dùng cho font-size",
+                              "18.11 Hoàn thành để sử dụng viewport height",
+                              "18.12 Thực hành sử dụng đơn vị tương đối",
+                              "18.13 Tìm hiểu về đơn vị em",
+                              "18.14 Đơn vị em #1",
+                              "18.15 Đơn vị em #2",
+                              "18.16 Đơn vị em #3",
+                              "18.17 Đơn vị rem",
+                              "18.18 Đơn vị rem #1",
+                              "18.19 Đơn vị rem #2",
+                              "18.20 Đơn vị rem #3",
+                              "18.21 Nên dùng đơn vị nào?",
+                              "18.22 Tóm tắt chương"
+                        ]
+                  },
+                  {
+                        "title": "19. Làm việc với màu sắc",
+                        "items": [
+                              "19.1 Màu sắc trong CSS",
+                              "19.2 Công cụ test màu sắc",
+                              "19.3 RGB có ý nghĩa gì?",
+                              "19.4 RGB(0, 255, 0) là màu nào?",
+                              "19.5 Xử lý vấn đề của opacity",
+                              "19.6 Hex có 16 ký tự nào?",
+                              "19.7 Quy đổi RGB sang Hex?",
+                              "19.8 Alpha 0 trong hex là gì?",
+                              "19.9 Alpha 50% trong hex là gì?",
+                              "19.10 Một số cách viết màu sắc khác",
+                              "19.11 Thực hành sử dụng màu sắc",
+                              "19.12 Trường hợp sử dụng màu sắc",
+                              "19.13 Tóm tắt chương"
+                        ]
+                  },
+                  {
+                        "title": "20. Làm việc với background",
+                        "items": [
+                              "20.1 Tìm hiểu về background color",
+                              "20.2 Giá trị mặc định của background color?",
+                              "20.3 Mặc định thành phần nào được đổ màu nền?",
+                              "20.4 Hoàn thành code để dùng màu nền",
+                              "20.5 Sử dụng background, border và outline",
+                              "20.6 Tìm hiểu về background image",
+                              "20.7 Hoàn thành để ảnh nền không bị lặp",
+                              "20.8 Thêm ảnh nền không lặp lại",
+                              "20.9 Tìm hiểu ảnh nền linear gradient",
+                              "20.10 Tạo nền màu chuyển theo yêu cầu",
+                              "20.11 Tìm hiểu về background size",
+                              "20.12 Sử dụng ảnh nền lấp đầy phần tử",
+                              "20.13 Background size 50% áp dụng như nào?",
+                              "20.14 Tìm hiểu background-position",
+                              "20.15 Thêm ví dụ về background position",
+                              "20.16 Tìm hiểu kỹ thuật Sprite icons",
+                              "20.17 Cách background position hoạt động?",
+                              "20.18 Áp dụng các kiến thức về ảnh nền",
+                              "20.19 Hiển thị ảnh nền từ góc dưới bên phải",
+                              "20.20 Tìm hiểu background attachment",
+                              "20.21 Sử dụng background attachment",
+                              "20.22 Tìm hiểu background clip",
+                              "20.23 Hiển thị ảnh nền từ content tới border?",
+                              "20.24 Tạo ảnh nền chỉ trong phần content",
+                              "20.25 Cách làm chữ chuyển màu",
+                              "20.26 Làm chữ chuyển màu",
+                              "20.27 Tìm hiểu background origin",
+                              "20.28 Vai trò của background origin?",
+                              "20.29 Background origin mặc định là gì?",
+                              "20.30 Phân biệt background origin và clip?",
+                              "20.31 Thay đổi gốc và phần hiển thị ảnh nền",
+                              "20.32 Cú pháp background shorthands",
+                              "20.33 Sử dụng background shorthands",
+                              "20.34 Tạo ảnh nền theo cú pháp shorthands",
+                              "20.35 Tối ưu sử dụng background",
+                              "20.36 Tìm hiểu về backdrop filter",
+                              "20.37 Thực hành sử dụng backdrop filter",
+                              "20.38 Tóm tắt chương"
+                        ]
+                  },
+                  {
+                        "title": "21. Làm việc với font chữ",
+                        "items": [
+                              "21.1 Tổng quan về font chữ",
+                              "21.2 Kiểu font chữ phổ biến?",
+                              "21.3 Kiểu font Sans-serif?",
+                              "21.4 Hoàn thành để sử dụng font trong CSS",
+                              "21.5 Font chữ nào sẽ được sử dụng?",
+                              "21.6 Sử dụng fonts trong cho các phần tử",
+                              "21.7 Ứng dụng fonts cho các phần tử",
+                              "21.8 Tìm hiểu về font family",
+                              "21.9 Nhúng Google Fonts",
+                              "21.10 CDN là viết tắt của những từ nào?",
+                              "21.11 Hoàn thành để tạo kết nối trước",
+                              "21.12 Thực hành tạo kết nối trước",
+                              "21.13 Tìm hiểu về System fonts",
+                              "21.14 Ưu điểm của system fonts?",
+                              "21.15 Sử dụng system fonts",
+                              "21.16 Các thuộc tính làm việc với text",
+                              "21.17 Hoàn thành để tạo khoảng cách giữa các dòng",
+                              "21.18 Hoàn thành để cho chữ dày hơn",
+                              "21.19 Độ dày của text trong thẻ p là bao nhiêu?",
+                              "21.20 Thuộc tính làm việc với text phần 2",
+                              "21.21 Thay đổi khoảng cách giữa các ký tự?",
+                              "21.22 Thêm khoảng cách 1px giữa các ký tự",
+                              "21.23 Thực hành tăng khoảng cách ký tự",
+                              "21.24 Các thuộc tính làm việc với text phần 3",
+                              "21.25 Giá trị mặc định của white-space?",
+                              "21.26 Thêm khoảng cách 2px giữa các từ",
+                              "21.27 Sử dụng thuộc tính word-break",
+                              "21.28 Hiển thị dấu 3 chấm khi nội dung dài",
+                              "21.29 Thực hành hiển thị dấu 3 chấm khi nội dung dài",
+                              "21.30 Tối ưu việc sử dụng fonts",
+                              "21.31 Cách sử dụng Font Awesome Icons",
+                              "21.32 Tóm tắt chương"
+                        ]
+                  },
+                  {
+                        "title": "22. Làm việc với hình ảnh",
+                        "items": [
+                              "22.1 Đặt kích thước tối đa cho hình ảnh",
+                              "22.2 Căn giữa hình ảnh",
+                              "22.3 Lazy load cho hình ảnh",
+                              "22.4 Thực hành tạo lazy load cho hình ảnh",
+                              "22.5 Giữ đúng tỉ lệ hình ảnh",
+                              "22.6 Bọc văn bản xung quanh ảnh",
+                              "22.7 Dùng background hay img?",
+                              "22.8 Sử dụng background hay img?",
+                              "22.9 Hỗ trợ in backgrounds"
+                        ]
+                  },
+                  {
+                        "title": "23. Thuộc tính vị trí (position)",
+                        "items": [
+                              "23.1 Position relative",
+                              "23.2 Giá trị mặc định của position?",
+                              "23.3 Vị trí tương đối",
+                              "23.4 Position absolute #1",
+                              "23.5 Position absolute #2",
+                              "23.6 Position absolute #3",
+                              "23.7 Position absolute #4",
+                              "23.8 Làm Notification Badge",
+                              "23.9 Làm Menu đa cấp #1",
+                              "23.10 Làm Menu đa cấp #2",
+                              "23.11 Làm Mega Menu #1",
+                              "23.12 Làm Mega Menu #2",
+                              "23.13 Position fixed #1",
+                              "23.14 Position fixed #2",
+                              "23.15 Position fixed #3",
+                              "23.16 Làm Modal Image",
+                              "23.17 Thuộc tính z-index #1",
+                              "23.18 Thuộc tính z-index #2",
+                              "23.19 Thuộc tính z-index #3",
+                              "23.20 Position sticky",
+                              "23.21 Tóm tắt chương"
+                        ]
+                  },
+                  {
+                        "title": "24. Tìm hiểu pseudo-elements",
+                        "items": [
+                              "24.1 Tìm hiểu first-line và first-letter",
+                              "24.2 Chọn dòng đầu tiên?",
+                              "24.3 Bộ chọn nào chọn ký tự đầu tiên?",
+                              "24.4 Hoàn thành để chọn ký tự đầu tiên",
+                              "24.5 Đặc điểm của first-line, first-letter?",
+                              "24.6 Tìm hiểu về selection và marker",
+                              "24.7 Tìm hiểu về before và after",
+                              "24.8 Ví dụ sử dụng before, after #1",
+                              "24.9 Ví dụ sử dụng before, after #2",
+                              "24.10 Tóm tắt chương"
+                        ]
+                  },
+                  {
+                        "title": "25. Tìm hiểu overflow, scrollbar",
+                        "items": [
+                              "25.1 Tìm hiểu thuộc tính overflow",
+                              "25.2 Giá trị mặc định của overflow?",
+                              "25.3 Ẩn nội dung tràn bằng overflow",
+                              "25.4 Hiển thị thanh cuộn dọc",
+                              "25.5 Thuộc tính overscroll-behavior",
+                              "25.6 Giá trị mặc định của overscroll-behavior?",
+                              "25.7 Loại bỏ cuộn chuỗi và hiệu ứng cao su",
+                              "25.8 Cách tùy biến scrollbar",
+                              "25.9 Tóm tắt chương"
+                        ]
+                  },
+                  {
+                        "title": "26. Các thuộc tính CSS khác",
+                        "items": [
+                              "26.1 Box-shadow #1",
+                              "26.2 Vị trí của tham số x, y?",
+                              "26.3 Vị trí của tham số blur?",
+                              "26.4 Tạo bóng đổ cho card",
+                              "26.5 Box-shadow #2",
+                              "26.6 Pointer-events #1",
+                              "26.7 Pointer-events #2",
+                              "26.8 Pointer-events #3",
+                              "26.9 Mix-blend-mode",
+                              "26.10 Sử dụng CSS counters",
+                              "26.11 Thuộc tính clip-path",
+                              "26.12 Cách sử dụng hàm calc()"
+                        ]
+                  },
+                  {
+                        "title": "27. Sử dụng biến trong CSS",
+                        "items": [
+                              "27.1 Tìm hiểu về CSS variables",
+                              "27.2 Khai báo biến CSS primary-color",
+                              "27.3 Biến CSS có phân biệt hoa thường không?",
+                              "27.4 Lấy giá trị biến primary-color",
+                              "27.5 Tìm hiểu phạm vi của biến",
+                              "27.6 Khai báo biến toàn cục ưu tiên cao",
+                              "27.7 Thẻ h3 có màu gì?",
+                              "27.8 Thẻ con có dùng biến cha?",
+                              "27.9 Giá trị mặc định cho biến",
+                              "27.10 Trường hợp sử dụng biến",
+                              "27.11 Kết hợp biến với calc()",
+                              "27.12 Tóm tắt chương"
+                        ]
+                  },
+                  {
+                        "title": "28. CSS selectors nâng cao",
+                        "items": [
+                              "28.1 Attribute selector #1",
+                              "28.2 Attribute selector #2",
+                              "28.3 Attribute selector #3",
+                              "28.4 Attribute selector #4",
+                              "28.5 Attribute selector #5",
+                              "28.6 Attribute selector #6",
+                              "28.7 Attribute selector #7",
+                              "28.8 Attribute selector #8",
+                              "28.9 Attribute selector #9",
+                              "28.10 Master CSS selectors"
+                        ]
+                  },
+                  {
+                        "title": "29. Sử dụng Flexbox",
+                        "items": [
+                              "29.1 Flexbox là gì?",
+                              "29.2 Flexbox có mấy thành phần chính?",
+                              "29.3 Tìm hiểu về justify-content",
+                              "29.4 Các trục trong flex container?",
+                              "29.5 justify-content dùng cho phần nào?",
+                              "29.6 Giãn đều phần tử content",
+                              "29.7 Tìm hiểu về align-items",
+                              "29.8 Align-items căn theo trục nào?",
+                              "29.9 Căn giữa item theo chiều dọc",
+                              "29.10 Tìm hiểu flex-wrap và align-content",
+                              "29.11 Chia 3 món mỗi hàng bằng CSS",
+                              "29.12 Phân biệt align-items và align-content",
+                              "29.13 Phân biệt justify-content và align-content",
+                              "29.14 Giới thiệu games luyện Flexbox",
+                              "29.15 Tìm hiểu về flex-direction",
+                              "29.16 Xoay trục chính theo chiều dọc",
+                              "29.17 Tìm hiểu về align-self và flex-grow",
+                              "29.18 Phân biệt align-self và align-items",
+                              "29.19 Item 2 chiếm gấp đôi diện tích",
+                              "29.20 Tìm hiểu flex-shrink và flex-basis",
+                              "29.21 Cuộn ngang 15 sản phẩm",
+                              "29.22 Kết hợp Flex grow, shrink, basis",
+                              "29.23 Tìm hiểu thuộc tính order",
+                              "29.24 Sử dụng margin với flex-item",
+                              "29.25 Tổng kết flexbox",
+                              "29.26 Học Flexbox qua ví dụ",
+                              "29.27 Tóm tắt chương"
+                        ]
+                  },
+                  {
+                        "title": "30. Sử dụng VS Code",
+                        "items": [
+                              "30.1 VS code là gì?",
+                              "30.2 Cách tạo dự án mới",
+                              "30.3 Cài đặt VS Code Extensions #1",
+                              "30.4 Cài đặt VS Code Extensions #2",
+                              "30.5 Mẹo sử dụng VS Code hiệu quả #1",
+                              "30.6 Mẹo sử dụng VS Code hiệu quả #2",
+                              "30.7 Font chữ trong VS Code",
+                              "30.8 Theme đẹp cho VS Code",
+                              "30.9 Tại sao đặt tên là index.html?",
+                              "30.10 Sử dụng Emmet trong VS Code"
+                        ]
+                  },
+                  {
+                        "title": "31. Sử dụng đường dẫn",
+                        "items": [
+                              "31.1 Tìm hiểu về cách sử dụng URL",
+                              "31.2 Cổng mặc định cho HTTP?",
+                              "31.3 Port mặc định cho HTTPS?",
+                              "31.4 Ăn theo giao thức hiện tại?",
+                              "31.5 Nhấn vào đây sẽ đi đâu?",
+                              "31.6 Đường dẫn nội bộ trong dự án",
+                              "31.7 Quan hệ giữa 2 files này?",
+                              "31.8 Hãy link tới cat.jpg",
+                              "31.9 Hãy link tới monkey.jpg",
+                              "31.10 Đường dẫn tương đối, tuyệt đối",
+                              "31.11 Một sai lầm thường gặp",
+                              "31.12 Tổng kết sử dụng đường dẫn"
+                        ]
+                  },
+                  {
+                        "title": "32. Thực hành dự án 1",
+                        "items": [
+                              "32.1 Phân biệt và gọi tên các thành phần",
+                              "32.2 Các từ thông dụng đặt tên class",
+                              "32.3 Giới thiệu dự án 1",
+                              "32.4 Cài đặt Page Ruler Redux",
+                              "32.5 Đánh giá tổng quan thiết kế",
+                              "32.6 Dựng base dự án #1",
+                              "32.7 Dựng base dự án #2",
+                              "32.8 Cách so sánh code #1",
+                              "32.9 Cách so sánh code #2",
+                              "32.10 Làm phần Navbar",
+                              "32.11 Chuyển Figma sang rem",
+                              "32.12 Làm phần Hero Info",
+                              "32.13 Làm phần Hero Image",
+                              "32.14 Làm phần Clients",
+                              "32.15 Làm phần Guides #1",
+                              "32.16 Làm phần Guides #2",
+                              "32.17 Sửa .btn border-radius",
+                              "32.18 Làm phần Featured #1",
+                              "32.19 Làm phần Featured #2",
+                              "32.20 Làm phần Featured #3",
+                              "32.21 Emmet inline new line",
+                              "32.22 Custom VS Code snippets",
+                              "32.23 Sửa khoảng cách giữa các thành phần",
+                              "32.24 Làm phần Stats #1",
+                              "32.25 Làm phần Stats #2",
+                              "32.26 Làm phần Stats #3",
+                              "32.27 Làm phần Stats #4",
+                              "32.28 Làm phần Stats #5",
+                              "32.29 Làm phần Subscription",
+                              "32.30 Làm phần Footer",
+                              "32.31 Chuyển giao cho Tester",
+                              "32.32 Deploy lên Github Pages",
+                              "32.33 Phân tích các Bug",
+                              "32.34 Trao đổi với Tester",
+                              "32.35 Fix bug sai màu phần Hero",
+                              "32.36 Fix bug phần Client",
+                              "32.37 Fix bug phần Social",
+                              "32.38 Cải thiện phần Header",
+                              "32.39 Fix bug phần Logo",
+                              "32.40 Fix bug phần Navbar",
+                              "32.41 Căn giữa nội dung Hero",
+                              "32.42 Sửa lại vị trí thẻ main",
+                              "32.43 Thêm Favicon"
+                        ]
+                  },
+                  {
+                        "title": "33. Sử dụng Git, Github",
+                        "items": [
+                              "33.1 Git, Github là gì?",
+                              "33.2 Git là gì?",
+                              "33.3 Github là gì?",
+                              "33.4 Công dụng của Git?",
+                              "33.5 Repository là gì?",
+                              "33.6 Khái niệm Repository?",
+                              "33.7 Các lệnh Git cơ bản",
+                              "33.8 Lệnh chuyển file tới Staging area?",
+                              "33.9 Lệnh đẩy code lên Remote Repository?",
+                              "33.10 Lệnh kiểm tra trạng thái files trong Repository?",
+                              "33.11 Lệnh so sánh sự thay đổi của file?",
+                              "33.12 Sử dụng Git với VS Code",
+                              "33.13 Clone dự án trên Github",
+                              "33.14 Lệnh lấy dự án từ Github về?",
+                              "33.15 Tìm hiểu lệnh git pull",
+                              "33.16 Lệnh git pull để làm gì?",
+                              "33.17 Khác biệt giữa git pull và git clone?",
+                              "33.18 Làm việc với branch",
+                              "33.19 Lợi ích khi làm việc với branch?",
+                              "33.20 Lệnh tạo một branch mới?",
+                              "33.21 Tên branch có thể trùng nhau?",
+                              "33.22 Lệnh show danh sách branch?",
+                              "33.23 Lệnh chuyển nhánh trong Git?",
+                              "33.24 Confirm xóa khi nhánh chưa được push?",
+                              "33.25 Lệnh xóa nhánh không cần confirm?",
+                              "33.26 Tìm hiểu lệnh git log",
+                              "33.27 Lệnh xem commit trên một dòng?",
+                              "33.28 Công dụng của lệnh \"git log\"?",
+                              "33.29 Lệnh chuyển tới commit cụ thể?",
+                              "33.30 Cách tạo nhánh mới từ một commit?",
+                              "33.31 Tìm hiểu lệnh git merge",
+                              "33.32 Quy trình làm việc với Git",
+                              "33.33 Cách sửa commit message",
+                              "33.34 Giới thiệu ext Gitlens"
+                        ]
+                  },
+                  {
+                        "title": "34. Đăng ký tên miền và trỏ IP",
+                        "items": [
+                              "34.1 Đăng ký tên miền",
+                              "34.2 Xác thực và trỏ IP",
+                              "34.3 Truy cập tên miền",
+                              "34.4 Bật HTTPS cho trang"
+                        ]
+                  },
+                  {
+                        "title": "35. Thực hành dự án 2",
+                        "items": [
+                              "35.1 Khởi tạo dự án",
+                              "35.2 Làm phần Header",
+                              "35.3 Làm phần Hero #1",
+                              "35.4 Làm phần Hero #2",
+                              "35.5 Làm phần Popular #1",
+                              "35.6 Làm phần Popular #2",
+                              "35.7 Làm phần Popular #3",
+                              "35.8 Làm phần Feedback #1",
+                              "35.9 Làm phần Feedback #2",
+                              "35.10 Làm phần Features #1",
+                              "35.11 Làm phần Features #2",
+                              "35.12 Làm phần Blog #1",
+                              "35.13 Làm phần Blog #2",
+                              "35.14 Làm phần Footer #1",
+                              "35.15 Sửa lại vị trí thẻ main",
+                              "35.16 Chuyển giao cho Tester",
+                              "35.17 Thử thách làm độc lập"
+                        ]
+                  },
+                  {
+                        "title": "36. Semantic trong HTML5",
+                        "items": [
+                              "36.1 Ôn lại về Semantic",
+                              "36.2 Các thẻ semantic",
+                              "36.3 Trường hợp sử dụng"
+                        ]
+                  },
+                  {
+                        "title": "37. Đặt tên class chuẩn BEM",
+                        "items": [
+                              "37.1 BEM là gì?",
+                              "37.2 BEM viết tắt của?",
+                              "37.3 Cú pháp BEM hợp lệ?",
+                              "37.4 Chuyển class sang BEM",
+                              "37.5 Câu hỏi thường gặp"
+                        ]
+                  },
+                  {
+                        "title": "38. Sử dụng CSS Grid",
+                        "items": [
+                              "38.1 CSS Grid là gì?",
+                              "38.2 Khác biệt của Grid?",
+                              "38.3 Thành phần chiếm 1 cell?",
+                              "38.4 Phân biệt thành phần?",
+                              "38.5 Sử dụng Grid layout",
+                              "38.6 Tạo grid có 2 cột",
+                              "38.7 Làm việc với Columns",
+                              "38.8 Làm việc với Rows",
+                              "38.9 Grid-row, grid-column",
+                              "38.10 Sử dụng Grid area",
+                              "38.11 Align, justify trong Grid",
+                              "38.12 Chỉ định hướng của Grid",
+                              "38.13 Grid auto-fill, auto-fit",
+                              "38.14 Masonry layout với Grid",
+                              "38.15 CSS grid generator",
+                              "38.16 CSS grid games"
+                        ]
+                  },
+                  {
+                        "title": "39. Thực hành dự án 3",
+                        "items": [
+                              "39.1 Khởi tạo dự án",
+                              "39.2 Thêm Favicon",
+                              "39.3 Làm phần logo",
+                              "39.4 Làm phần navbar",
+                              "39.5 Làm phần hero",
+                              "39.6 Làm phần service",
+                              "39.7 Làm phần how it works",
+                              "39.8 Làm phần feature",
+                              "39.9 Làm phần member #1",
+                              "39.10 Làm phần member #2",
+                              "39.11 Làm phần install app",
+                              "39.12 Làm phần news",
+                              "39.13 Làm phần appointment",
+                              "39.14 Làm phần footer",
+                              "39.15 Chuyển giao cho Tester",
+                              "39.16 Thử thách làm độc lập"
+                        ]
+                  },
+                  {
+                        "title": "40. Làm việc với table",
+                        "items": [
+                              "40.1 Thẻ table",
+                              "40.2 Hợp nhất hàng, cột",
+                              "40.3 Hợp nhất 3 cột?",
+                              "40.4 Thực hành col/row span",
+                              "40.5 Cách sử dụng thẻ th",
+                              "40.6 Lúc nào nên sử dụng thẻ th?",
+                              "40.7 Tiêu đề của bảng?",
+                              "40.8 CSS cho table"
+                        ]
+                  },
+                  {
+                        "title": "41. Form và validation",
+                        "items": [
+                              "41.1 Làm quen với form",
+                              "41.2 Thẻ nào tạo biểu mẫu?",
+                              "41.3 Loại input khác nhau?",
+                              "41.4 Thẻ label và for attr",
+                              "41.5 Thêm nhãn cho input?",
+                              "41.6 Tối ưu UX khi dùng label #1",
+                              "41.7 Tối ưu UX khi dùng label #2",
+                              "41.8 Checkbox và radio",
+                              "41.9 Khi nào dùng radio?",
+                              "41.10 Hoàn thiện radio chọn giới tính",
+                              "41.11 Thực hành tạo radio chọn giới tính",
+                              "41.12 Hiểu về submit form",
+                              "41.13 Thuộc tính action?",
+                              "41.14 Tạo button submit?",
+                              "41.15 Tạo form đăng nhập",
+                              "41.16 Phương thức của form?",
+                              "41.17 Ẩn dữ liệu nhạy cảm",
+                              "41.18 Form validation",
+                              "41.19 Validate form đăng ký",
+                              "41.20 Thẻ textarea và select",
+                              "41.21 Tra cứu thuộc tính thẻ form",
+                              "41.22 Tra cứu thuộc tính thẻ input",
+                              "41.23 Pseudo class trong form",
+                              "41.24 Kiến thức hay trong form",
+                              "41.25 Placeholder-shown",
+                              "41.26 Validation với CSS",
+                              "41.27 Contenteditable attribute",
+                              "41.28 Lưu ý font cho input, button",
+                              "41.29 Các lưu ý khác khi dùng form"
+                        ]
+                  },
+                  {
+                        "title": "42. Custom thẻ trong form",
+                        "items": [
+                              "42.1 Custom checkbox",
+                              "42.2 Custom radio",
+                              "42.3 Toggle switch button",
+                              "42.4 Custom input file",
+                              "42.5 Thực hành code form #1",
+                              "42.6 Thực hành code form #2",
+                              "42.7 Thực hành code form #3",
+                              "42.8 Thực hành code form #4",
+                              "42.9 Loại bỏ Tap highlight color trên mobile",
+                              "42.10 Loại bỏ \"Auto zoom\" của input trên iOS"
+                        ]
+                  },
+                  {
+                        "title": "43. Thuộc tính Filter",
+                        "items": [
+                              "43.1 Tìm hiểu thuộc tính filter",
+                              "43.2 Cách sử dụng drop-shadow",
+                              "43.3 Ứng dụng filter đổi màu icon",
+                              "43.4 Ứng dụng filter đổi màu sản phẩm"
+                        ]
+                  },
+                  {
+                        "title": "44. Transitions, animations",
+                        "items": [
+                              "44.1 Làm việc với transitions",
+                              "44.2 Sử dụng thuộc tính transform",
+                              "44.3 Làm nền chéo với rotate, skew",
+                              "44.4 Làm hiệu ứng scale giống shopee",
+                              "44.5 Làm hiệu ứng cho button",
+                              "44.6 Làm hiệu ứng cho chữ",
+                              "44.7 Hướng dẫn làm floating label",
+                              "44.8 Sử dụng animations",
+                              "44.9 Làm loading animation",
+                              "44.10 Tư duy làm animation",
+                              "44.11 Luyện animation với UIVerse.io",
+                              "44.12 Sử dụng steps trong animation",
+                              "44.13 Cách sử dụng Animate.css",
+                              "44.14 Kích hoạt animation khi scroll",
+                              "44.15 Thay thế Wow.js bằng AOS",
+                              "44.16 Tối ưu hiệu năng animation",
+                              "44.17 Tổng kết chương animation"
+                        ]
+                  },
+                  {
+                        "title": "45. Thực hành dự án 4",
+                        "items": [
+                              "45.1 Giới thiệu dự án",
+                              "45.2 Khởi tạo dự án",
+                              "45.3 Làm phần header",
+                              "45.4 Làm phần hero #1",
+                              "45.5 Làm phần hero #2",
+                              "45.6 Làm phần hero #3",
+                              "45.7 Làm phần about #1",
+                              "45.8 Làm phần about #2",
+                              "45.9 Làm phần about #3",
+                              "45.10 Làm phần about #4",
+                              "45.11 Làm phần about #5",
+                              "45.12 Làm phần service #1",
+                              "45.13 Làm phần service #2",
+                              "45.14 Làm phần service #3",
+                              "45.15 Làm phần staff #1",
+                              "45.16 Làm phần staff #2",
+                              "45.17 Làm phần staff #3",
+                              "45.18 Làm phần pricing #1",
+                              "45.19 Làm phần pricing #2",
+                              "45.20 Làm phần review #1",
+                              "45.21 Làm phần review #2",
+                              "45.22 Làm phần review #3",
+                              "45.23 Làm phần blog #1",
+                              "45.24 Làm phần blog #2",
+                              "45.25 Làm phần footer #1",
+                              "45.26 Làm phần footer #2"
+                        ]
+                  },
+                  {
+                        "title": "46. Thực hành dự án 5",
+                        "items": [
+                              "46.1 Hướng dẫn cách làm dự án 5"
+                        ]
+                  },
+                  {
+                        "title": "47. Các thẻ HTML khác",
+                        "items": [
+                              "47.1 Thẻ audio và thẻ video",
+                              "47.2 Hiển thị trình điều khiển?",
+                              "47.3 Phát lại audio/video?",
+                              "47.4 Hiểu về attr autoplay?",
+                              "47.5 Thêm video vào trang web",
+                              "47.6 Tự động phát audio và video?",
+                              "47.7 CSS cho video có tỉ lệ 16:9",
+                              "47.8 Thuộc tính playsinline cho video",
+                              "47.9 Thẻ iframe và trường hợp sử dụng",
+                              "47.10 Tạo code editor online đơn giản",
+                              "47.11 Nhúng Google Maps, Youtube"
+                        ]
+                  },
+                  {
+                        "title": "48. Luyện độ chi tiết (easy)",
+                        "items": [
+                              "48.1 Giới thiệu chương",
+                              "48.2 Những điều cần lưu ý",
+                              "48.3 Chọn thiết kế tốt hơn #1",
+                              "48.4 Chọn thiết kế tốt hơn #2",
+                              "48.5 Chọn thiết kế tốt hơn #3",
+                              "48.6 Chọn thiết kế tốt hơn #4",
+                              "48.7 Chọn thiết kế tốt hơn #5",
+                              "48.8 Chọn thiết kế tốt hơn #6",
+                              "48.9 Chọn thiết kế tốt hơn #7",
+                              "48.10 Chọn thiết kế tốt hơn #8",
+                              "48.11 Chọn thiết kế tốt hơn #9",
+                              "48.12 Chọn thiết kế tốt hơn #10",
+                              "48.13 Chọn thiết kế tốt hơn #11",
+                              "48.14 Chọn thiết kế tốt hơn #12",
+                              "48.15 Chọn thiết kế tốt hơn #13",
+                              "48.16 Chọn thiết kế tốt hơn #14",
+                              "48.17 Chọn thiết kế tốt hơn #15",
+                              "48.18 Chọn thiết kế tốt hơn #16",
+                              "48.19 Chọn thiết kế tốt hơn #17",
+                              "48.20 Chọn thiết kế tốt hơn #18",
+                              "48.21 Chọn thiết kế tốt hơn #19",
+                              "48.22 Chọn thiết kế tốt hơn #20",
+                              "48.23 Chọn thiết kế tốt hơn #21",
+                              "48.24 Tổng kết chương"
+                        ]
+                  },
+                  {
+                        "title": "49. Luyện độ chi tiết (medium)",
+                        "items": [
+                              "49.1 Chọn thiết kế tốt hơn #1",
+                              "49.2 Chọn thiết kế tốt hơn #2",
+                              "49.3 Chọn thiết kế tốt hơn #3",
+                              "49.4 Chọn thiết kế tốt hơn #4",
+                              "49.5 Chọn thiết kế tốt hơn #5",
+                              "49.6 Chọn thiết kế tốt hơn #6",
+                              "49.7 Chọn thiết kế tốt hơn #7",
+                              "49.8 Chọn thiết kế tốt hơn #8",
+                              "49.9 Chọn thiết kế tốt hơn #9",
+                              "49.10 Chọn thiết kế tốt hơn #10",
+                              "49.11 Chọn thiết kế tốt hơn #12",
+                              "49.12 Chọn thiết kế tốt hơn #13",
+                              "49.13 Chọn thiết kế tốt hơn #14",
+                              "49.14 Chọn thiết kế tốt hơn #15",
+                              "49.15 Chọn thiết kế tốt hơn #16",
+                              "49.16 Chọn thiết kế tốt hơn #17",
+                              "49.17 Chọn thiết kế tốt hơn #18",
+                              "49.18 Tổng kết chương"
+                        ]
+                  },
+                  {
+                        "title": "50. Luyện độ chi tiết (hard)",
+                        "items": [
+                              "50.1 Chọn thiết kế tốt hơn #1",
+                              "50.2 Chọn thiết kế tốt hơn #2",
+                              "50.3 Chọn thiết kế tốt hơn #3",
+                              "50.4 Chọn thiết kế tốt hơn #4",
+                              "50.5 Chọn thiết kế tốt hơn #5",
+                              "50.6 Chọn thiết kế tốt hơn #6",
+                              "50.7 Chọn thiết kế tốt hơn #7",
+                              "50.8 Chọn thiết kế tốt hơn #8",
+                              "50.9 Chọn thiết kế tốt hơn #9",
+                              "50.10 Chọn thiết kế tốt hơn #10",
+                              "50.11 Chọn thiết kế tốt hơn #11",
+                              "50.12 Chọn thiết kế tốt hơn #12",
+                              "50.13 Chọn thiết kế tốt hơn #13",
+                              "50.14 Chọn thiết kế tốt hơn #14",
+                              "50.15 Chọn thiết kế tốt hơn #15",
+                              "50.16 Chọn thiết kế tốt hơn #16",
+                              "50.17 Chọn thiết kế tốt hơn #17",
+                              "50.18 Chọn thiết kế tốt hơn #18",
+                              "50.19 Tổng kết chương"
+                        ]
+                  },
+                  {
+                        "title": "51. Responsive web design",
+                        "items": [
+                              "51.1 Responsive là gì?",
+                              "51.2 Sử dụng device toolbar",
+                              "51.3 Mở web trên Mobile với LAN",
+                              "51.4 Mở web trên Mobile với Ngrok",
+                              "51.5 Mở web trên Mobile với VS Code",
+                              "51.6 Lưu ý khi share web từ Local",
+                              "51.7 Tìm hiểu thẻ meta viewport",
+                              "51.8 Tìm hiểu về media queries",
+                              "51.9 Đổi màu thẻ p khi trên mobile",
+                              "51.10 Đổi màu h1 theo kích thước",
+                              "51.11 Breakpoints là gì?",
+                              "51.12 Vấn đề khi dùng breakpoints?",
+                              "51.13 Hàm min(), max() và clamp()",
+                              "51.14 Responsive dự án 1 #1",
+                              "51.15 Responsive dự án 1 #2",
+                              "51.16 Responsive dự án 1 #3",
+                              "51.17 Responsive dự án 1 #4",
+                              "51.18 Mobile first và Desktop first?",
+                              "51.19 Cách triển khai mobile first?",
+                              "51.20 Responsive và Adaptive design?",
+                              "51.21 Tối ưu và responsive cho hình ảnh",
+                              "51.22 Cách sử dụng thẻ picture"
+                        ]
+                  },
+                  {
+                        "title": "52. Grid system 12 columns",
+                        "items": [
+                              "52.1 Tìm hiểu về grid system",
+                              "52.2 Cách sử dụng grid system",
+                              "52.3 Xây dựng grid system container",
+                              "52.4 Xây dựng grid system row",
+                              "52.5 Xây dựng grid system column",
+                              "52.6 Xây dựng grid system row-cols",
+                              "52.7 Xây dựng grid system gutters",
+                              "52.8 Xây dựng grid system offset",
+                              "52.9 Sửa lỗi và tối ưu code grid system",
+                              "52.10 Ứng dụng grid system dàn layout",
+                              "52.11 Học hỏi tư duy sử dụng grid system"
+                        ]
+                  },
+                  {
+                        "title": "53. Thực hành dự án 6",
+                        "items": [
+                              "53.1 Hướng dẫn cách làm dự án 6"
+                        ]
+                  },
+                  {
+                        "title": "54. Học về ngôn ngữ Sass",
+                        "items": [
+                              "54.1 Tìm hiểu và cài đặt Sass",
+                              "54.2 Sass là ngôn ngữ gì?",
+                              "54.3 Phần mở rộng nào không phải của Sass?",
+                              "54.4 Phân biệt phần mở rộng khi sử dụng Sass?",
+                              "54.5 Cách sử dụng Sass trong dự án",
+                              "54.6 Đâu là cách link đúng khi sử dụng Sass?",
+                              "54.7 Lệnh nào để xem trợ giúp của Sass?",
+                              "54.8 Lệnh nào biên dịch Sass một lần?",
+                              "54.9 Lệnh để biên dịch Sass khi có thay đổi?",
+                              "54.10 Nested rules và variables trong Sass",
+                              "54.11 Ví dụ sử dụng Nested rules và variables",
+                              "54.12 Trường hợp sử dụng Nested rules phổ biến",
+                              "54.13 Extend và Placeholder selector trong Sass",
+                              "54.14 Ví dụ sử dụng Extend và Placeholder",
+                              "54.15 Cách sử dụng mixins trong Sass",
+                              "54.16 @if, @media và mixin có @content trong Sass",
+                              "54.17 Partial, @import và cách quản lý files Sass",
+                              "54.18 Sử dụng @use và @forward thay cho @import",
+                              "54.19 Tìm hiểu về 7-1 pattern khi dùng Sass",
+                              "54.20 Tìm hiểu các loại giá trị trong Sass",
+                              "54.21 Sử dụng toán tử và nội suy trong Sass",
+                              "54.22 Cách sử dụng if else và vòng lặp trong Sass",
+                              "54.23 Ứng dụng Sass xây dựng Grid system",
+                              "54.24 Thêm tính năng row-cols và offset với Sass",
+                              "54.25 Thêm tính năng gutters với Sass",
+                              "54.26 Hoàn thiện grid system với Sass",
+                              "54.27 Tổng kết chương sử dụng Sass"
+                        ]
+                  },
+                  {
+                        "title": "55. Kiến thức SEO cơ bản",
+                        "items": [
+                              "55.1 Giới thiệu tổng quan về SEO",
+                              "55.2 Cách hoạt động của Google Search",
+                              "55.3 Tiêu chí cơ bản của website chuẩn SEO",
+                              "55.4 Sử dụng SEOquake để SEO Onpage",
+                              "55.5 Backlink, nofollow, dofollow là gì?",
+                              "55.6 Tìm hiểu thẻ link canonical",
+                              "55.7 Thêm Google Analytics cho trang",
+                              "55.8 Thêm Google Search Console",
+                              "55.9 Thêm Open Graph Meta Tags",
+                              "55.10 Cách sử dụng robots.txt",
+                              "55.11 Cách sử dụng sitemap.xml",
+                              "55.12 Cách submit URL lên Google"
+                        ]
+                  },
+                  {
+                        "title": "56. Thực hành dự án 7",
+                        "items": [
+                              "56.1 Giới thiệu dự án 7"
+                        ]
+                  },
+                  {
+                        "title": "57. Thực hành dự án 8",
+                        "items": [
+                              "57.1 Giới thiệu dự án cuối khóa",
+                              "57.2 Thêm favicon, fonts và tạo repo",
+                              "57.3 Cấu hình biên dịch Sass cho dự án",
+                              "57.4 Tái sử dụng Header, Footer trong trang",
+                              "57.5 Thêm Grid system và dựng Header",
+                              "57.6 CSS cơ bản cho phần Header",
+                              "57.7 Khắc phục các vấn đề phần Header",
+                              "57.8 Cách làm giao diện có Dark mode",
+                              "57.9 Tạo mixin hỗ trợ làm responsive",
+                              "57.10 Làm Responsive cho phần Header",
+                              "57.11 Sửa các lỗi khi responsive Header",
+                              "57.12 Dựng khung phần Mega menu",
+                              "57.13 Làm nội dung phần Mega menu #1",
+                              "57.14 Sửa một số lỗi mới phát hiện",
+                              "57.15 Làm nội dung phần Mega menu #2",
+                              "57.16 Làm nội dung phần Mega menu #3",
+                              "57.17 Sửa lỗi sub-menu bị ẩn khi có scrollbar",
+                              "57.18 Thêm nội dung cho Departments",
+                              "57.19 Hoàn thiện Navbar trên giao diện PC",
+                              "57.20 Responsive phần Navbar #1",
+                              "57.21 Xây dựng bộ class làm việc với display",
+                              "57.22 Responsive phần Navbar #2",
+                              "57.23 Responsive phần Navbar #3",
+                              "57.24 Responsive phần Navbar #4",
+                              "57.25 Responsive phần Navbar #5",
+                              "57.26 Responsive phần Navbar #6",
+                              "57.27 Làm phần Slideshow #1",
+                              "57.28 Làm phần Slideshow #2",
+                              "57.29 Sửa Grid system theo Desktop first",
+                              "57.30 Làm phần Browse Categories",
+                              "57.31 Làm phần danh sách sản phẩm",
+                              "57.32 Sửa lỗi phần danh sách sản phẩm",
+                              "57.33 Sửa các lỗi về HTML Semantic",
+                              "57.34 Làm form filter sản phẩm #1",
+                              "57.35 Làm form filter sản phẩm #2",
+                              "57.36 Làm form filter sản phẩm #3",
+                              "57.37 Làm form filter sản phẩm #4",
+                              "57.38 Làm form filter sản phẩm #5",
+                              "57.39 Làm form filter sản phẩm #6",
+                              "57.40 Tự làm phần Footer cho dự án 8",
+                              "57.41 Tối ưu phần Footer và Filter form",
+                              "57.42 Thêm button Sign In và Sign Up",
+                              "57.43 Làm trang Sign Up bản Desktop",
+                              "57.44 Làm trang Sign Up bản Mobile",
+                              "57.45 Thêm Validation cho form Sign Up",
+                              "57.46 Sửa các lỗi của màn Sign Up",
+                              "57.47 Làm trang Sign In và Dark theme",
+                              "57.48 Làm trang Forgot password",
+                              "57.49 Làm trang Create new password",
+                              "57.50 Làm Breadcrumbs cho Product detail",
+                              "57.51 Làm phần preview hình ảnh sản phẩm",
+                              "57.52 Làm phần thông tin sản phẩm #1",
+                              "57.53 Làm phần thông tin sản phẩm #2",
+                              "57.54 Làm phần thông tin sản phẩm #3",
+                              "57.55 Làm phần thông tin sản phẩm #4",
+                              "57.56 Làm phần thông tin sản phẩm #5",
+                              "57.57 Làm phần thông tin sản phẩm #6",
+                              "57.58 Làm phần review sản phẩm",
+                              "57.59 Làm phần sản phẩm tương tự",
+                              "57.60 Làm phần nội dung bài viết #1",
+                              "57.61 Làm phần nội dung bài viết #2",
+                              "57.62 Làm phần nội dung bài viết #3",
+                              "57.63 Làm phần Cart preview #1",
+                              "57.64 Làm phần Cart preview #2",
+                              "57.65 Làm phần Favourite Preview",
+                              "57.66 Làm trang checkout #1",
+                              "57.67 Làm trang checkout #2",
+                              "57.68 Làm trang checkout #3",
+                              "57.69 Làm trang checkout #4",
+                              "57.70 Làm hộp thoại confirm xóa",
+                              "57.71 Làm trang shipping #1",
+                              "57.72 Làm trang shipping #2",
+                              "57.73 Làm form tạo mới địa chỉ #1",
+                              "57.74 Làm form tạo mới địa chỉ #2",
+                              "57.75 Làm form tạo mới địa chỉ #3",
+                              "57.76 Làm form tạo mới địa chỉ #4",
+                              "57.77 Làm trang Payment method #1",
+                              "57.78 Sửa lỗi trang Shipping trên iPhone",
+                              "57.79 Làm trang Payment method #2",
+                              "57.80 Làm trang Payment method #3",
+                              "57.81 Làm trang Payment method #4",
+                              "57.82 Làm trang sản phẩm yêu thích #1",
+                              "57.83 Làm trang sản phẩm yêu thích #2",
+                              "57.84 Làm trang Profile #1",
+                              "57.85 Làm trang Profile #2",
+                              "57.86 Làm trang Profile #3",
+                              "57.87 Làm trang Profile #4",
+                              "57.88 Làm trang thêm thẻ mới #1",
+                              "57.89 Làm trang thêm thẻ mới #2",
+                              "57.90 Làm trang sửa thông tin cá nhân",
+                              "57.91 Làm phần User menu #1",
+                              "57.92 Làm phần User menu #2",
+                              "57.93 Sửa font chữ và kích thước Header"
+                        ]
+                  },
+                  {
+                        "title": "58. Tìm hiểu về web UI, UX",
+                        "items": [
+                              "58.1 UI và UX là gì?",
+                              "58.2 Web accessibility là gì?",
+                              "58.3 Tư duy sử dụng Typography",
+                              "58.4 Màu sắc và bánh xe màu",
+                              "58.5 Nội dung đang cập nhật..."
+                        ]
+                  },
+                  {
+                        "title": "59. Tổng hợp kiến thức khác",
+                        "items": [
+                              "59.1 Thẻ img là inline mà đặt được width, height?",
+                              "59.2 Những khoảng trắng \"kỳ lạ\" quanh thẻ img?"
+                        ]
+                  },
+                  {
+                        "title": "60. Hoàn thành khóa học",
+                        "items": [
+                              "60.1 Hoàn thành dự án 8",
+                              "60.2 Tặng 20+ Figma Pro"
+                        ]
+                  }
+            ];
+
+            const courseList = document.getElementById("courseList");
+            const searchInput = document.getElementById("searchInput");
+            const stats = document.getElementById("stats");
+            const empty = document.getElementById("empty");
+
+            function escapeRegExp(text) {
+                  return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+            }
+
+            function highlight(text, keyword) {
+                  if (!keyword) return text;
+                  const regex = new RegExp(`(${escapeRegExp(keyword)})`, "gi");
+                  return text.replace(regex, "<mark>$1</mark>");
+            }
+
+            function render(keyword = "") {
+                  courseList.innerHTML = "";
+
+                  const q = keyword.trim().toLowerCase();
+                  let visibleFolders = 0;
+                  let visibleItems = 0;
+
+                  courseData.forEach((folder, index) => {
+                        const titleMatch = folder.title.toLowerCase().includes(q);
+                        const filteredItems = q ?
+                              folder.items.filter(item => item.toLowerCase().includes(q) || titleMatch) :
+                              folder.items;
+
+                        if (q && !titleMatch && filteredItems.length === 0) return;
+
+                        visibleFolders++;
+                        visibleItems += filteredItems.length;
+
+                        const folderEl = document.createElement("div");
+                        folderEl.className = "folder" + (index === 0 || q ? " open" : "");
+
+                        folderEl.innerHTML = `
+          <div class="folder-title">
+            <span>${highlight(folder.title, keyword)}</span>
+            <span class="badge">${filteredItems.length} bài</span>
+          </div>
+          <div class="folder-content">
+            ${filteredItems.map(item => `<div class="item">${highlight(item, keyword)}</div>`).join("")}
+          </div>
+        `;
+
+                        folderEl.querySelector(".folder-title").addEventListener("click", () => {
+                              folderEl.classList.toggle("open");
+                        });
+
+                        courseList.appendChild(folderEl);
+                  });
+
+                  stats.textContent = `Hiển thị ${visibleFolders} chương • ${visibleItems} bài học`;
+                  empty.style.display = visibleFolders === 0 ? "block" : "none";
+            }
+
+            function openAll() {
+                  document.querySelectorAll(".folder").forEach(folder => folder.classList.add("open"));
+            }
+
+            function closeAll() {
+                  document.querySelectorAll(".folder").forEach(folder => folder.classList.remove("open"));
+            }
+
+            searchInput.addEventListener("input", e => render(e.target.value));
+
+            render();
+      </script>
+</body>
+
+</html>

@@ -1,0 +1,169 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6fb;
+    color: #1f2937;
+}
+
+.app {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 32px 18px;
+}
+
+.header {
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    color: white;
+    padding: 32px;
+    border-radius: 22px;
+    box-shadow: 0 12px 30px rgba(37, 99, 235, 0.25);
+    margin-bottom: 22px;
+}
+
+.header h1 {
+    margin: 0 0 10px;
+    font-size: 34px;
+}
+
+.header p {
+    margin: 0;
+    opacity: 0.92;
+    font-size: 16px;
+}
+
+.toolbar {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 12px;
+    margin-bottom: 18px;
+    align-items: center;
+}
+
+input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid #d6dbe8;
+    border-radius: 14px;
+    font-size: 15px;
+    outline: none;
+    background: white;
+}
+
+input:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12);
+}
+
+button {
+    border: 0;
+    background: #111827;
+    color: white;
+    padding: 14px 16px;
+    border-radius: 14px;
+    cursor: pointer;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+button:hover {
+    background: #374151;
+}
+
+.stats {
+    color: #4b5563;
+    margin-bottom: 18px;
+    font-size: 14px;
+}
+
+.folder {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 18px;
+    margin-bottom: 14px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+}
+
+.folder-title {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 20px;
+    cursor: pointer;
+    user-select: none;
+    font-weight: 700;
+    font-size: 17px;
+    background: #ffffff;
+}
+
+.folder-title:hover {
+    background: #f9fafb;
+}
+
+.badge {
+    background: #eef2ff;
+    color: #4338ca;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.folder-content {
+    display: none;
+    padding: 0 20px 18px;
+    border-top: 1px solid #f0f2f6;
+}
+
+.folder.open .folder-content {
+    display: block;
+}
+
+.item {
+    padding: 12px 12px;
+    border-bottom: 1px dashed #e5e7eb;
+    line-height: 1.5;
+}
+
+.item:last-child {
+    border-bottom: none;
+}
+
+.item:hover {
+    background: #f8fafc;
+    border-radius: 10px;
+}
+
+.empty {
+    display: none;
+    text-align: center;
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    color: #6b7280;
+}
+
+mark {
+    background: #fde68a;
+    padding: 1px 3px;
+    border-radius: 4px;
+}
+
+@media (max-width: 720px) {
+    .toolbar {
+        grid-template-columns: 1fr;
+    }
+
+    .header {
+        padding: 24px;
+    }
+
+    .header h1 {
+        font-size: 26px;
+    }
+}
